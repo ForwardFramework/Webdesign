@@ -3,6 +3,14 @@
 Design tooling for Claude Code: the vendored [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
 skills plus the [21st.dev](https://21st.dev) MCP server.
 
+## Client sites
+
+`burleson-welding/` holds the Netlify-deployable site for **Burleson Welding And
+Fabrication LLC** (Pittsburgh, PA), generated from `tools/`. See
+[docs/README.md](docs/README.md) for the build, edit and deploy workflow, and
+[docs/CONTENT-NOTES.md](docs/CONTENT-NOTES.md) for the details
+that need confirming before launch.
+
 ## Skills
 
 `.claude/skills/` holds seven vendored skills (`ui-ux-pro-max`, `ui-styling`, `design`,
