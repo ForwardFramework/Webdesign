@@ -1,0 +1,105 @@
+# Netlify configuration — Fullers Renovations & Contracting
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # The site is generated from tools/config.py. Netlify rebuilds it on every
+  # push, so editing content only ever means editing that one Python file.
+  command = "python3 tools/build.py"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+
+# Clean URLs: /contact/ rather than /contact/index.html
+[build.processing]
+  skip_processing = false
+
+# ---------------------------------------------------------------------------
+# Headers
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
+# Fingerprint-free assets: long cache, but allow revalidation.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, must-revalidate"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+# ---------------------------------------------------------------------------
+# Redirects — keep old/alternate paths pointing at the canonical URL so link
+# equity is never lost to a 404.
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kitchens"
+  to = "/services/kitchen-remodeling/"
+  status = 301
+
+[[redirects]]
+  from = "/bathrooms"
+  to = "/services/bathroom-remodeling/"
+  status = 301
+
+[[redirects]]
+  from = "/tile"
+  to = "/services/tile-installation/"
+  status = 301
+
+[[redirects]]
+  from = "/decks"
+  to = "/services/decks/"
+  status = 301
+
+[[redirects]]
+  from = "/patios"
+  to = "/services/patios/"
+  status = 301
+
+[[redirects]]
+  from = "/painting"
+  to = "/services/interior-painting/"
+  status = 301
+
+[[redirects]]
+  from = "/estimate"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/quote"
+  to = "/contact/"
+  status = 301
