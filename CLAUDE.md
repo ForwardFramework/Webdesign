@@ -89,6 +89,30 @@ on that page is the phone number, which is real. Set it to a Calendly (or
 similar) link and "Book my 20 minutes" becomes the primary button in both
 places, with the phone as the fallback. Rebuild after changing it.
 
+## Google Business optimization programme
+
+`/google-business-optimization.html` is a productized subscription, deliberately
+**not** one of the seven `SERVICES` — adding it there would change the "seven
+disciplines" framing on every page and generate a questionnaire and service page
+it does not need. It is linked from the mega menu, the footer and the services
+hub, and is its own renderer (`render_google_business`) with `GBP_PRICE`,
+`GBP_CASES` and `GBP_FAQS` beside it.
+
+**This page carries a price while the rest of the site does not.** `SHOW_PRICING`
+is still `False` everywhere else; the $499/month is hardcoded here, in the copy
+and in the `Offer` node, because the programme is sold on that number. Changing
+the price means editing `GBP_PRICE` only.
+
+**The three case studies name real, identifiable clients and their metrics are
+`—` placeholders.** `GBP_CASES_VERIFIED = False` renders a line explaining that
+figures are being verified. Do not publish a number there that cannot be shown
+from the client's own dashboard — these are named businesses, and one of them is
+the owner's. Fill in `GBP_CASES` and flip the flag together.
+
+Eligibility (US, service-based, 4.5 stars minimum) and the terms (3-month
+commitment, then month to month) appear in the copy and in the FAQ answers.
+Change both or they drift.
+
 ## The questionnaires
 
 `DISCOVERY`, `SERVICE_DISCOVERY` and `DISCOVERY_ABOUT_YOU` in `tools/build.py`

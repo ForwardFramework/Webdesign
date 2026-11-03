@@ -734,6 +734,116 @@ def price_card(name, amount, unit, note, features, featured):
     </div>"""
 
 
+# --------------------------------------------------------------------------
+# Google Business Profile programme
+#
+# A productized subscription rather than one of the seven disciplines, so it
+# lives on its own page instead of in SERVICES — adding it there would change
+# the "seven disciplines" framing on every page and generate a questionnaire
+# and a service page it does not need.
+# --------------------------------------------------------------------------
+
+GBP_PRICE = "$499"
+
+# Named clients, so the numbers have to be real before they are published.
+# Each tuple is (industry, headline, [(value, label)…], story, [work items]).
+# Set GBP_CASES_VERIFIED = True once every "—" below is a figure the client
+# has confirmed and we can evidence from their own dashboard.
+GBP_CASES_VERIFIED = False
+
+GBP_CASES = [
+    ("Medical technology · Emergent Medtech",
+     "From invisible outside the city to named across the region",
+     [("—", "Map pack appearances"), ("—", "Calls from profile"), ("—", "New reviews")],
+     "Emergent Medtech was findable by name and almost nothing else. The profile carried one "
+     "category, no services list and photos from the year it opened, so Google had very little to "
+     "match against the searches that actually mattered. We rebuilt the categories and service "
+     "list around the procedures people search for, seeded the Q&A with the questions the front "
+     "desk answers daily, put the service area on the map properly, and turned the review request "
+     "into something that happens automatically rather than when someone remembers.",
+     ["Profile rebuild and category correction", "Review engine on every completed appointment",
+      "Service and location pages with LocalBusiness schema", "Weekly posts and photo cadence"]),
+
+    ("Home services · Top Dog Exteriors",
+     "Competing with the companies buying the top of the page, without buying it",
+     [("—", "Map pack appearances"), ("—", "Direction requests"), ("—", "Review velocity")],
+     "Exteriors is one of the most expensive categories in paid search, and the companies above "
+     "Top Dog were spending their way there. The organic route was wide open: a complete profile "
+     "with real job photos, reviews arriving every week instead of in bursts, and service pages "
+     "that matched the towns people were actually searching. The point was never to stop "
+     "advertising — it was to stop advertising being the only thing holding the phone up.",
+     ["Profile rebuild and service area mapping", "Automated review requests after every job",
+      "Town-level service pages", "Job-site photo and post cadence"]),
+
+    ("Med spa · Forever Young Solutions",
+     "A treatment menu Google could finally read",
+     [("—", "Map pack appearances"), ("—", "Bookings from profile"), ("—", "New reviews")],
+     "Med spas live or die in the map pack, and Forever Young Solutions had the reviews but not "
+     "the structure: treatments buried in a PDF, no services list on the profile, and a booking "
+     "path that took four taps on a phone. We put every treatment on the profile as a named "
+     "service, rebuilt the booking path to one tap, and set the review request to fire after the "
+     "appointment rather than after the invoice — which is the difference between a 20% and a 60% "
+     "response rate.",
+     ["Treatment menu published as profile services", "One-tap mobile booking path",
+      "Post-appointment review automation", "Before-and-after photo programme"]),
+]
+
+GBP_FAQS = [
+    ("How long does it take to rank in the Google map pack?",
+     "Profile and website fixes are usually visible to Google within two to four weeks, but the "
+     "ranking factor that moves slowest is review velocity, and that compounds over months rather "
+     "than days. Most businesses on this programme see measurable movement in profile views and "
+     "calls by month two, and position changes on their main search terms by month three. That is "
+     "why the commitment is three months — anything shorter and neither of us can tell whether it "
+     "worked."),
+
+    ("Do I need to run Google Ads for this to work?",
+     "No. The programme is entirely organic — reviews, your Google Business Profile, your website "
+     "and consistent off-site activity. Nothing in it requires ad spend. If you do want to "
+     "advertise, we can run your Google Local Services Ads alongside it and we apply a Google Ads "
+     "credit to your account when you start, but that is an addition rather than a requirement."),
+
+    (f"What does {GBP_PRICE} a month include?",
+     "Review collection running automatically after every job or appointment, your Google Business "
+     "Profile rebuilt and then actively worked every week, the local-search work on your website "
+     "— service pages, location pages, schema, the mobile booking path — and the social assets "
+     "that keep the off-site signals consistent. One monthly report showing profile views, "
+     "searches you appeared for, calls, direction requests and review growth."),
+
+    ("Why do you require 4.5 stars to start?",
+     "Because visibility multiplies whatever is already there. Sending more people to a profile "
+     "rated 3.8 does not produce more customers — it produces more people choosing a competitor, "
+     "and we would be taking your money to make that happen faster. Below 4.5 the honest first job "
+     "is fixing the service experience and the review response, not the marketing. We will tell "
+     "you that for free rather than sell you a subscription that cannot work."),
+
+    ("Can you run my Google Local Services Ads as well?",
+     "Yes. Local Services Ads sit above everything else on the page, including the map pack, and "
+     "they are charged per lead rather than per click. We manage the budget, the service areas, "
+     "the dispute process for junk leads, and the Google Guaranteed verification. We also apply a "
+     "Google Ads credit to your account when you begin. The ad spend itself is paid by you, "
+     "directly to Google, and is never marked up."),
+
+    ("What happens after the three-month commitment?",
+     "It becomes month to month. Cancel any month with thirty days' notice, no penalty and no "
+     "exit fee. The three months exist because local ranking genuinely takes that long to read, "
+     "not to trap anyone — and if it is not working by then, we would rather you stopped paying "
+     "for it."),
+
+    ("Do I own my profile, my reviews and my website changes?",
+     "Yes, all of it, from day one. The Google Business Profile stays in your Google account with "
+     "us added as a manager, the reviews belong to your business, and every website change is "
+     "made on your site. If you leave, we remove our access and nothing goes with us."),
+
+    ("What kinds of businesses is this for?",
+     "Service-based businesses anywhere in the United States — home services and the trades, "
+     "medical and dental practices, med spas, legal and accounting firms, veterinary, fitness, "
+     "automotive, and anything else where customers search locally and then call. It is not "
+     "suited to ecommerce or to businesses with no physical service area, because neither ranks "
+     "in the map pack."),
+]
+
+
 def render_service(s):
     path = f"services/{s['slug']}.html"
     url = f"{SITE}/{path}"
@@ -951,6 +1061,16 @@ def render_services_index():
   <div class="wrap">
     <h2 class="h2 balance mb-5" id="all-services-h">Every service, and the free deliverable it starts with.</h2>
     <div class="grid grid-3">{cards}</div>
+    <div class="panel mt-7">
+      <span class="offer-tag">Subscription programme</span>
+      <h3 class="h3">Google Business optimization — {GBP_PRICE}/month</h3>
+      <p>Separate from the seven above: a monthly programme that ranks service businesses in the
+      Google map pack organically, through review collection, active profile management, local
+      search work on the website and social assets. No ad spend required.</p>
+      <div class="btn-row mt-5">
+        <a class="btn btn--primary" href="/google-business-optimization.html">See the programme <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2709,11 +2829,390 @@ def render_service_discovery(svc):
          body, schema=schema)
 
 
+def render_google_business():
+    path = "google-business-optimization.html"
+    url = f"{SITE}/{path}"
+    trail = [("Home", "/"), ("Google Business optimization", None)]
+
+    cases = "".join(f"""
+      <article class="result-card reveal">
+        <span class="result-industry">{ind}</span>
+        <h3 class="h4">{title}</h3>
+        <div class="result-metrics">{''.join(f'<div><b>{v}</b><span>{l}</span></div>' for v, l in mets)}</div>
+        <p class="small">{story}</p>
+        <div class="card-foot">{ticks(work)}</div>
+      </article>""" for ind, title, mets, story, work in GBP_CASES)
+
+    pending = "" if GBP_CASES_VERIFIED else """
+    <p class="small muted center mt-6" style="max-width:62ch;margin-inline:auto">
+      Figures for these engagements are being verified with each client before we publish them.
+      We do not put a percentage on this page until we can show you where it came from inside
+      the client's own dashboard.
+    </p>"""
+
+    pillars = [
+        ("Reviews, collected on a system",
+         "Not a reminder to ask. A request that fires automatically after every completed job or "
+         "appointment, by text and email, at the moment satisfaction is highest. We write the "
+         "sequence, handle the responses, and keep reviews arriving every week — because Google "
+         "reads velocity and recency, not just the total.",
+         ['<path d="M12 2l2.9 6.3 6.8.8-5 4.6 1.3 6.8L12 17.2 5.9 20.5 7.2 13.7 2.2 9.1l6.8-.8z"/>']),
+        ("Your profile, worked every week",
+         "Most profiles are filled in once and abandoned. We rebuild the categories, the full "
+         "services list, service areas, attributes and hours, seed the Q&amp;A with what your front "
+         "desk actually gets asked, then keep posts and photos going weekly. An active profile "
+         "outranks a complete one.",
+         ['<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M8 16h5M8 8h8"/>']),
+        ("The local-search work on your website",
+         "Service pages and location pages that match what people search, LocalBusiness schema so "
+         "the entity resolves cleanly, name-address-phone consistency, an embedded map, and a "
+         "booking path that takes one tap on a phone rather than four.",
+         ['<path d="M12 21s-7-5.3-7-11a7 7 0 1 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>']),
+        ("Social assets that feed the signal",
+         "A consistent stream of posts and images sized for your profile and your channels. Off-site "
+         "activity is part of how Google reads whether a business is operating and trusted, and it "
+         "is the piece almost everyone drops by month two.",
+         ['<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-9A8.4 8.4 0 1 1 21 11.5z"/>']),
+    ]
+    pillar_cards = "".join(f"""
+      <article class="card reveal">
+        <div class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{''.join(svg)}</svg></div>
+        <h3 class="h4">{h}</h3>
+        <p class="small">{p}</p>
+      </article>""" for h, p, svg in pillars)
+
+    body = f"""
+{crumbs(trail)}
+
+<section class="hero" style="padding-block:clamp(2.5rem,5vw,4rem) clamp(2rem,4vw,3rem)">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Google Business optimization · {GBP_PRICE}/month</span>
+      <h1 class="h-hero balance">First page of Google, earned rather than rented.</h1>
+      <div class="answer">
+        <span class="eyebrow">Quick answer</span>
+        <p>Google Business Profile optimization is the work of ranking a local business in the map
+        pack — the three results Google shows above everything else. It is earned through review
+        velocity, a complete and actively worked profile, local signals on your website, and
+        consistent off-site activity. No advertising spend is required, and the position keeps
+        working after you stop paying for it, which is the part ads never do.</p>
+      </div>
+      <p>Ads stop the moment the card declines. A map pack position is an asset: it compounds while
+      you sleep, it costs the same whether you get ten calls or a hundred, and your competitors
+      cannot outbid you for it. This programme builds that position and then keeps it.</p>
+      <div class="btn-row mt-6">
+        <a class="btn btn--primary btn--lg" href="#map-pack">Check if we can rank you <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost btn--lg" href="#included">What's included</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-item"><b>{GBP_PRICE}</b><span>Per month, to start</span></div>
+        <div class="proof-item"><b>$0</b><span>Ad spend required</span></div>
+        <div class="proof-item"><b>3</b><span>Month commitment, then monthly</span></div>
+        <div class="proof-item"><b>4.5&#9733;</b><span>Minimum rating to qualify</span></div>
+      </div>
+    </div>
+    <div>{lead_form("map-pack", "See if you qualify",
+         "Send your Google Business Profile and we will tell you where you currently rank, what is "
+         "holding the profile back, and whether this programme can move it. Free, and we will say "
+         "no if the answer is no.",
+         "Check my visibility", "Free profile audit · Reply within two business days",
+         "google-business")}</div>
+  </div>
+</section>
+
+<section class="section section--alt section--line" id="why">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Why organic</span>
+      <h2 class="h2 balance">Rented attention versus owned attention.</h2>
+      <p class="lede">Most local marketing budgets buy the first option and never build the second.
+      Both have a place — but only one of them is still yours next quarter.</p>
+      <p>The map pack takes the majority of clicks on a local search, sits above the organic results,
+      and is the only part of the page a competitor cannot buy their way into ahead of you. Getting
+      there is slower than switching on ads. It is also the difference between a business that pays
+      for every customer forever and one that owns its own demand.</p>
+    </div>
+    <div>
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="offer-tag">Rented</span>
+          <h3 class="h4">Paid ads</h3>
+          <ul class="tick-list mt-5">
+            <li>Visible the day you switch them on</li>
+            <li>Stops the day you switch them off</li>
+            <li>Cost rises as competitors bid</li>
+            <li>You own the account, not the position</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="offer-tag">Owned</span>
+          <h3 class="h4">Map pack position</h3>
+          <ul class="tick-list mt-5">
+            <li>Takes weeks, not hours</li>
+            <li>Keeps working after you stop paying us</li>
+            <li>Same cost at ten calls or a hundred</li>
+            <li>Cannot be outbid, only out-earned</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="included">
+  <div class="wrap">
+    <div class="center mx-auto" style="max-width:780px">
+      <span class="eyebrow" style="justify-content:center">What the subscription does</span>
+      <h2 class="h2 balance">Four things, every week, for as long as you are on it.</h2>
+      <p class="lede mx-auto">Local ranking is not one clever fix. It is four ordinary things done
+      consistently for longer than your competitors are willing to do them.</p>
+    </div>
+    <div class="grid grid-2 mt-7" style="grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr))">{pillar_cards}</div>
+  </div>
+</section>
+
+<section class="section section--bone" id="process">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">The first ninety days</span>
+      <h2 class="h2 balance">What actually happens, and when.</h2>
+      <p class="lede">No part of this requires you to do anything beyond approving the profile
+      changes and letting the review requests go out.</p>
+      <div class="btn-row mt-6">
+        <a class="btn btn--dark" href="#map-pack">Start with the free audit <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <div>
+      <div class="process">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <h3 class="h4">Audit and rebuild</h3>
+            <p>We benchmark where you currently rank across your service area, then rebuild the
+            profile — categories, services, areas, attributes, hours, photos, Q&amp;A. This is where
+            most of the quick movement comes from.</p>
+          </div>
+          <div class="step-meta">Weeks 1–2</div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <h3 class="h4">Review engine live, website fixed</h3>
+            <p>Automated review requests start going out after every completed job. Service and
+            location pages go up, schema goes in, the mobile booking path gets rebuilt.</p>
+          </div>
+          <div class="step-meta">Weeks 2–4</div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <h3 class="h4">Cadence and first movement</h3>
+            <p>Weekly posts, photos and social assets running. Profile views and calls are usually
+            the first numbers to move, ahead of position.</p>
+          </div>
+          <div class="step-meta">Month 2</div>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <div>
+            <h3 class="h4">Position, and a decision</h3>
+            <p>Rankings on your main terms have had long enough to read. We show you the before and
+            after, and you decide whether to carry on month to month.</p>
+          </div>
+          <div class="step-meta">Month 3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt section--line" id="ads">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Optional add-on</span>
+      <h2 class="h2 balance">And if you do want to advertise, we run those too.</h2>
+      <p class="lede">Google Local Services Ads sit above everything on the page — above the map
+      pack, above the paid results — and they are charged per lead rather than per click.</p>
+      <p>We handle the Google Guaranteed verification, the budget and service areas, and the dispute
+      process for junk leads, which is where most of the wasted spend in these accounts goes. The
+      ad budget is paid by you directly to Google and is never marked up.</p>
+      <p><b>We also apply a Google Ads credit to your account when you start.</b> It is a genuine
+      head start on the first month of spend rather than a discount on our fee.</p>
+    </div>
+    <div>
+      <article class="card">
+        <span class="offer-tag">Why this order</span>
+        <h3 class="h4">Organic first, ads second</h3>
+        <p class="small">Running ads into a weak profile is the most expensive mistake in local
+        marketing. Every click lands on the same reviews, the same photos and the same booking path
+        that are already costing you organic customers — you simply pay for the privilege. Fix the
+        profile, then buy traffic for it.</p>
+        <ul class="tick-list mt-5">
+          <li>Ads amplify whatever the profile already does</li>
+          <li>Local Services Ads bill per lead, not per click</li>
+          <li>Junk leads disputed on your behalf</li>
+          <li>Spend goes to Google, never through us</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="eligibility">
+  <div class="wrap">
+    <div class="center mx-auto" style="max-width:760px">
+      <span class="eyebrow" style="justify-content:center">Who this is for</span>
+      <h2 class="h2 balance">We turn down more of these than we take.</h2>
+      <p class="lede mx-auto">Three conditions, and the third one costs us business every month.</p>
+    </div>
+    <div class="grid grid-3 mt-7">
+      <article class="card">
+        <span class="card-num">01</span>
+        <h3 class="h4">Service-based</h3>
+        <p class="small">Home services and the trades, medical and dental, med spas, legal,
+        accounting, veterinary, fitness, automotive — anywhere customers search locally and then
+        call. Ecommerce and businesses with no service area do not rank in the map pack, so this
+        is not for them.</p>
+      </article>
+      <article class="card">
+        <span class="card-num">02</span>
+        <h3 class="h4">United States</h3>
+        <p class="small">Anywhere in the US, single location or multi-location. Multi-location
+        businesses are quoted per profile, because each one is a separate ranking problem with its
+        own reviews and its own competitors.</p>
+      </article>
+      <article class="card">
+        <span class="card-num">03</span>
+        <h3 class="h4">4.5 stars or better</h3>
+        <p class="small">A hard requirement. Visibility multiplies whatever is already there, so
+        sending more people to a 3.8-rated profile produces more customers for your competitors,
+        not for you. Below 4.5 we will tell you what to fix first, for free, and you are welcome
+        back when it is fixed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt section--line" id="terms">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Price and terms</span>
+      <h2 class="h2 balance">{GBP_PRICE} a month, and a reason for every condition.</h2>
+      <p class="lede">One subscription, one monthly report, nothing billed hourly.</p>
+      <p class="small muted">Multi-location businesses and accounts needing Local Services Ads
+      management are quoted on top of the base subscription. Ad spend is always paid by you,
+      directly to Google.</p>
+    </div>
+    <div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3 class="h4">{GBP_PRICE}<span class="small muted"> / month</span></h3>
+          <p class="small">Everything in the four pillars above: review collection, the profile
+          worked weekly, the local-search work on your website, and the social assets.</p>
+        </article>
+        <article class="card">
+          <h3 class="h4">3 months<span class="small muted">, then monthly</span></h3>
+          <p class="small">Local ranking takes roughly that long to read honestly. After it,
+          month to month — cancel any month with thirty days' notice, no penalty, no exit fee.</p>
+        </article>
+      </div>
+      <article class="card mt-5">
+        <h3 class="h4">What you keep if you leave</h3>
+        <p class="small">The profile, the reviews, the website changes, the photos and the service
+        pages. All of it is in your accounts from day one and none of it comes with us.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY FIGURES ARE PLACEHOLDERS. These are named, identifiable clients —
+     do not publish a number here that cannot be evidenced from their own
+     dashboard. Fill in GBP_CASES and set GBP_CASES_VERIFIED = True. -->
+<section class="section" id="results" aria-labelledby="gbp-cases-h">
+  <div class="wrap">
+    <div class="center mx-auto" style="max-width:760px">
+      <span class="eyebrow" style="justify-content:center">Client work</span>
+      <h2 class="h2 balance" id="gbp-cases-h">Three businesses, three different reasons they were invisible.</h2>
+      <p class="lede mx-auto">Same programme, same four pillars — but what was broken was different
+      every time, which is why the audit comes before the subscription.</p>
+    </div>
+    <div class="grid grid-3 mt-7">{cases}</div>{pending}
+  </div>
+</section>
+
+<section class="section section--bone" id="faq">
+  <div class="wrap">
+    <div class="center mx-auto" style="max-width:720px">
+      <span class="eyebrow" style="justify-content:center">Questions</span>
+      <h2 class="h2 balance">What owners ask before they start.</h2>
+    </div>
+    <div class="mt-7">{faq_block(GBP_FAQS)}</div>
+  </div>
+</section>
+
+{cta_band("Find out where you rank before you spend anything.",
+          "Send us your Google Business Profile and we will tell you where you currently show up "
+          "across your service area, what is holding the profile back, and whether this programme "
+          "can move it. If it cannot, we will say so.",
+          cta_href="#map-pack", cta="Check my visibility")}
+"""
+
+    schema = {"@context": "https://schema.org", "@graph": [
+        crumb_schema(trail),
+        {"@type": "WebPage", "@id": f"{url}#webpage", "url": url,
+         "name": "Google Business Profile Optimization | Forward Framework",
+         "description": (f"Organic Google Business Profile optimization for US service businesses. "
+                         f"Reviews, profile management, local website work and social assets from "
+                         f"{GBP_PRICE} a month. No ad spend required."),
+         "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#organization"},
+         "inLanguage": "en-US", "dateModified": TODAY,
+         "mainEntity": {"@id": f"{url}#faq"},
+         "speakable": {"@type": "SpeakableSpecification",
+                       "cssSelector": [".answer", ".faq-body"]}},
+        {"@type": "Service", "@id": f"{url}#service",
+         "name": "Google Business Profile Optimization",
+         "alternateName": "Local map pack visibility programme",
+         "serviceType": "Local search optimization",
+         "description": ("Monthly programme that ranks service-based businesses in the Google map "
+                         "pack organically: automated review collection, active Google Business "
+                         "Profile management, local search optimization of the website, and social "
+                         "media assets. Google Local Services Ads management available as an "
+                         "add-on."),
+         "provider": {"@id": f"{SITE}/#organization"},
+         "areaServed": {"@type": "Country", "name": "United States"},
+         "audience": {"@type": "BusinessAudience",
+                      "audienceType": "Service-based businesses in the United States"},
+         "url": url,
+         # Priced deliberately. The rest of the site withholds pricing behind
+         # SHOW_PRICING; this programme is sold on its number, so it carries one.
+         "offers": {"@type": "Offer",
+                    "price": GBP_PRICE.lstrip("$"),
+                    "priceCurrency": "USD",
+                    "url": url,
+                    "availability": "https://schema.org/InStock",
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": GBP_PRICE.lstrip("$"),
+                        "priceCurrency": "USD",
+                        "unitText": "month",
+                        "billingDuration": 1,
+                        "billingIncrement": 1}}},
+        faq_schema(GBP_FAQS, url),
+    ]}
+
+    page(path,
+         "Google Business Profile Optimization | Forward Framework",
+         (f"Rank in the Google map pack without ads. Reviews, profile management, local website "
+          f"work and social assets from {GBP_PRICE}/month. US service businesses, 4.5 stars and up."),
+         body, schema=schema)
+
+
 def all_urls():
     urls = [("/", "1.0", "weekly"), ("/services/", "0.9", "monthly")]
     urls += [(f"/services/{s['slug']}.html", "0.9", "monthly") for s in SERVICES]
     urls += [("/results.html", "0.8", "monthly"),
              ("/about.html", "0.7", "monthly"), ("/contact.html", "0.8", "monthly"),
+             ("/google-business-optimization.html", "0.9", "monthly"),
              ("/discovery/", "0.6", "monthly")]
     urls += [(f"/discovery/{s['slug']}.html", "0.5", "monthly") for s in SERVICES]
     urls += [
@@ -2859,6 +3358,7 @@ Forward Framework serves owner-led and mid-market companies across the United St
 - [Services]({SITE}/services/): all seven services with their free deliverables
 - [Results]({SITE}/results.html): case studies with baselines and methods
 - [About]({SITE}/about.html): operating principles and the five-phase method
+- [Google Business optimization]({SITE}/google-business-optimization.html): organic map-pack programme for US service businesses, from {GBP_PRICE}/month, no ad spend required
 - [Contact]({SITE}/contact.html): request a written Growth Plan in 48 hours
 - [Discovery questionnaire]({SITE}/discovery/): the full intake questions we work through, answerable online
 
@@ -2932,6 +3432,7 @@ def main():
     render_results()
     render_about()
     render_contact()
+    render_google_business()
     render_discovery()
     for s in SERVICES:
         render_service_discovery(s)

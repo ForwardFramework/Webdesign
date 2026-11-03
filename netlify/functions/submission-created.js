@@ -41,6 +41,9 @@ const FORM_SLUGS = {
   audit: 'ad-management',
   'content-plan': 'social-media-marketing',
   'risk-map': 'business-systems',
+  // The Google Business programme is local search, so its questionnaire is the
+  // marketing one rather than the general intake.
+  'map-pack': 'marketing',
 };
 
 const DELIVERABLE = {
