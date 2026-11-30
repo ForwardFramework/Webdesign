@@ -398,7 +398,14 @@
         payload.submitted_at = new Date().toISOString();
 
         var endpoint = form.getAttribute('data-endpoint');
-        var isNetlify = form.hasAttribute('data-netlify');
+        /* Netlify's form parser removes data-netlify (and data-netlify-honeypot)
+           from the HTML it serves, after it has registered the form. The live
+           pages keep data-ff-form and data-ff-submit, which is how we still
+           know to POST. Checking only data-netlify made every detected form
+           look unwired: the payload was logged and the visitor was sent to
+           /thank-you with nothing stored. */
+        var isNetlify = form.hasAttribute('data-netlify')
+          || form.getAttribute('data-ff-submit') === 'netlify';
         var finish = function () {
           if (window.dataLayer) {
             window.dataLayer.push({ event: 'generate_lead', form_id: form.id || 'ff_form' });
@@ -450,9 +457,9 @@
         };
 
         if (isNetlify) {
-          /* Netlify Forms accepts a urlencoded POST carrying form-name. Posting
-             in the background keeps the visitor on the page for the inline
-             success state.
+          /* Netlify Forms accepts a urlencoded POST carrying form-name.
+             A 2xx sends the visitor to /thank-you. Anything else stays on
+             this page and shows the error, with the answers still in the form.
 
              Try this page's own path first — that is what a no-JS submit would
              hit — then the site root as the documented alternative. Do not fall

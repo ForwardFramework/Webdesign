@@ -6,23 +6,23 @@ Forward Framework serves owner-led and mid-market companies across the United St
 
 ## Services
 
-- [Web Design & Development](https://www.forward-framework.com/services/web-design.html): Conversion-focused web design is the practice of building a website around a single measurable business outcome instead of around aesthetics. It combines clear positioning, one dominant call to action, proof placed above the fold, sub-2.5-second load times and forms engineered to be finished rather than abandoned.
-- [AI Consulting](https://www.forward-framework.com/services/ai-consulting.html): AI consulting is the work of identifying where artificial intelligence will actually make or save money in a specific business, then sequencing those opportunities by value, effort and risk. A good engagement produces a ranked use-case roadmap with dollar estimates and clear buy-versus-build decisions — not a technology demonstration.
-- [Automation](https://www.forward-framework.com/services/automation.html): Business process automation replaces the manual steps people take to move information between systems — copying leads into a CRM, chasing quotes, assembling reports, onboarding a customer. Done properly it removes roughly 65% of the identified manual hours and cuts response times from hours to seconds.
-- [Marketing, SEO & AI Search](https://www.forward-framework.com/services/marketing.html): Modern search marketing has two jobs: earn the classic organic ranking, and earn the citation inside AI-generated answers. The second — Generative Engine Optimization — rewards direct answers in the first 40 to 60 words, structured data, entity clarity, crawler access and freshness rather than keyword density.
-- [Ad Management](https://www.forward-framework.com/services/ad-management.html): Effective ad management optimises toward closed revenue rather than clicks or form fills. That requires conversion tracking wired back to your CRM, offline conversion imports so the platforms learn which leads actually became customers, and a willingness to turn off spend that looks good in the dashboard.
-- [Social Media Marketing](https://www.forward-framework.com/services/social-media-marketing.html): Effective social media marketing for a business is a demand-building programme, not a posting schedule. It produces a consistent point of view, short-form video and proof content that reaches buyers before they are searching, and it is measured against pipeline influence rather than follower count.
-- [Scaffold — Business Systems](https://www.forward-framework.com/services/business-systems.html): Business systemisation turns how a company operates into documented, repeatable structure — org design, standard operating procedures, sales playbooks, training manuals and hiring processes. It replaces knowledge living in a few people's heads with systems any new hire can follow, which is what makes a business scalable, sellable and survivable.
+- [Web Design & Development](https://forward-framework.com/services/web-design.html): Conversion-focused web design is the practice of building a website around a single measurable business outcome instead of around aesthetics. It combines clear positioning, one dominant call to action, proof placed above the fold, sub-2.5-second load times and forms engineered to be finished rather than abandoned.
+- [AI Consulting](https://forward-framework.com/services/ai-consulting.html): AI consulting is the work of identifying where artificial intelligence will actually make or save money in a specific business, then sequencing those opportunities by value, effort and risk. A good engagement produces a ranked use-case roadmap with dollar estimates and clear buy-versus-build decisions — not a technology demonstration.
+- [Automation](https://forward-framework.com/services/automation.html): Business process automation replaces the manual steps people take to move information between systems — copying leads into a CRM, chasing quotes, assembling reports, onboarding a customer. Done properly it removes roughly 65% of the identified manual hours and cuts response times from hours to seconds.
+- [Marketing, SEO & AI Search](https://forward-framework.com/services/marketing.html): Modern search marketing has two jobs: earn the classic organic ranking, and earn the citation inside AI-generated answers. The second — Generative Engine Optimization — rewards direct answers in the first 40 to 60 words, structured data, entity clarity, crawler access and freshness rather than keyword density.
+- [Ad Management](https://forward-framework.com/services/ad-management.html): Effective ad management optimises toward closed revenue rather than clicks or form fills. That requires conversion tracking wired back to your CRM, offline conversion imports so the platforms learn which leads actually became customers, and a willingness to turn off spend that looks good in the dashboard.
+- [Social Media Marketing](https://forward-framework.com/services/social-media-marketing.html): Effective social media marketing for a business is a demand-building programme, not a posting schedule. It produces a consistent point of view, short-form video and proof content that reaches buyers before they are searching, and it is measured against pipeline influence rather than follower count.
+- [Scaffold — Business Systems](https://forward-framework.com/services/business-systems.html): Business systemisation turns how a company operates into documented, repeatable structure — org design, standard operating procedures, sales playbooks, training manuals and hiring processes. It replaces knowledge living in a few people's heads with systems any new hire can follow, which is what makes a business scalable, sellable and survivable.
 
 ## Key pages
 
-- [Home](https://www.forward-framework.com/): overview, method and the free Growth Plan offer
-- [Services](https://www.forward-framework.com/services/): all seven services with their free deliverables
-- [Results](https://www.forward-framework.com/results.html): case studies with baselines and methods
-- [About](https://www.forward-framework.com/about.html): operating principles and the five-phase method
-- [Google Business optimization](https://www.forward-framework.com/google-business-optimization.html): organic map-pack programme for US service businesses, from $499/month, no ad spend required
-- [Contact](https://www.forward-framework.com/contact.html): request a written Growth Plan in 48 hours
-- [Discovery questionnaire](https://www.forward-framework.com/discovery/): the full intake questions we work through, answerable online
+- [Home](https://forward-framework.com/): overview, method and the free Growth Plan offer
+- [Services](https://forward-framework.com/services/): all seven services with their free deliverables
+- [Results](https://forward-framework.com/results.html): the standard a client result has to meet before it is published
+- [About](https://forward-framework.com/about.html): operating principles and the five-phase method
+- [Google Business optimization](https://forward-framework.com/google-business-optimization.html): organic map-pack programme for US service businesses, from $499/month, no ad spend required
+- [Contact](https://forward-framework.com/contact.html): request a written Growth Plan in 48 hours
+- [Discovery questionnaire](https://forward-framework.com/discovery/): the full intake questions we work through, answerable online
 
 ## Method — The Forward Framework
 
@@ -46,3 +46,9 @@ Forward Framework serves owner-led and mid-market companies across the United St
 - Email: hello@forward-framework.com
 - Phone: +1-412-463-2126
 - Area served: United States (remote-first)
+
+## Blog
+
+- [Blog](https://forward-framework.com/blog/): notes on AI search for local businesses and on answering a new lead while the enquiry is still warm
+- [Speed-to-lead: why answering in under 5 minutes wins jobs](https://forward-framework.com/blog/speed-to-lead.html): Speed-to-lead is the time between a new enquiry and a useful reply from a person. Five minutes is a staffing target, and an autoresponder does not count.
+- [What is GEO (Generative Engine Optimization) and why it matters for local businesses](https://forward-framework.com/blog/what-is-geo.html): GEO is the work of making a local business easy for an AI assistant to name accurately. Here is what that actually requires, and what it does not.

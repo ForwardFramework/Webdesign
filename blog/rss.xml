@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Forward Framework</title>
+    <link>https://forward-framework.com/blog/</link>
+    <description>Notes on AI search for local businesses and on answering a new lead while the enquiry is still warm.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://forward-framework.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Speed-to-lead: why answering in under 5 minutes wins jobs</title>
+      <link>https://forward-framework.com/blog/speed-to-lead.html</link>
+      <guid isPermaLink="true">https://forward-framework.com/blog/speed-to-lead.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Speed-to-lead is the time between a new enquiry and a useful reply from a person. Five minutes is a staffing target, and an autoresponder does not count.</description>
+    </item>
+    <item>
+      <title>What is GEO (Generative Engine Optimization) and why it matters for local businesses</title>
+      <link>https://forward-framework.com/blog/what-is-geo.html</link>
+      <guid isPermaLink="true">https://forward-framework.com/blog/what-is-geo.html</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <description>GEO is the work of making a local business easy for an AI assistant to name accurately. Here is what that actually requires, and what it does not.</description>
+    </item>
+  </channel>
+</rss>

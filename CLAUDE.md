@@ -45,11 +45,18 @@ deploy, so pushes are safe — they simply are not live yet.
 Every form on the site is a Netlify Form, and everything routes to
 **hello@forward-framework.com** — there is no second address.
 
-Each form carries `name`, `data-netlify="true"`, a hidden `form-name`,
-`data-netlify-honeypot="company_website_hp"` and `action="/thank-you.html"` as
-the no-JavaScript fallback. `main.js` posts them in the background so the
-visitor keeps the inline success state, and falls back to a normal submit if
-that request fails, so an enquiry is never silently lost.
+Each form carries `name`, `data-netlify="true"`, `data-ff-submit="netlify"`,
+a hidden `form-name`, `data-netlify-honeypot="company_website_hp"` and
+`action="/thank-you.html"` as the no-JavaScript fallback.
+
+Netlify's parser **removes `data-netlify` from the HTML it serves** once it
+has registered the form. `main.js` must not treat a missing `data-netlify`
+as "unwired" — that logged the payload and sent the visitor to `/thank-you`
+without storing anything. It posts when `data-netlify` or `data-ff-submit`
+is present. `data-ff-submit` is left in the served HTML. On success the
+visitor goes to `/thank-you`. If the POST is refused, the form stays on
+screen with an error, a mailto, and the phone number. It must not call
+`form.submit()` and it must not redirect on failure.
 
 **Two dashboard steps are required, once, and neither is in the repo:**
 
@@ -104,10 +111,11 @@ and in the `Offer` node, because the programme is sold on that number. Changing
 the price means editing `GBP_PRICE` only.
 
 **The three case studies name real, identifiable clients and their metrics are
-`—` placeholders.** `GBP_CASES_VERIFIED = False` renders a line explaining that
-figures are being verified. Do not publish a number there that cannot be shown
-from the client's own dashboard — these are named businesses, and one of them is
-the owner's. Fill in `GBP_CASES` and flip the flag together.
+`—` placeholders.** While `GBP_CASES_VERIFIED` is `False` the section is not
+rendered at all — a disclaimer under blank metrics is still a case study, and
+one story states a response-rate comparison that has not been sourced. Do not
+publish a number there that cannot be shown from the client's own dashboard.
+Fill in `GBP_CASES` and flip the flag together.
 
 Eligibility (US, service-based, 4.5 stars minimum) and the terms (3-month
 commitment, then month to month) appear in the copy and in the FAQ answers.
@@ -180,11 +188,24 @@ node tools/build_fillable_pdf.mjs      # rewrites the committed PDF
 
 ## Domain
 
-`www.forward-framework.com`, registered at GoDaddy, DNS stays at GoDaddy.
-Two records point it at Netlify: `A @ -> 75.2.60.5` and
-`CNAME www -> <site>.netlify.app`. The nameservers are deliberately **not**
-moved to Netlify, because that would move the MX records that deliver
-hello@forward-framework.com. See DEPLOY.md for the full procedure.
+The canonical host is `https://forward-framework.com` (the apex). `www`
+301s to it, so canonicals, Open Graph URLs, JSON-LD, `sitemap.xml` and
+`llms.txt` use the apex. `SITE` in `tools/build.py` is that value — do not
+point it back at `www`.
+
+The domain is registered at GoDaddy and DNS stays at GoDaddy. Two records
+point it at Netlify: `A @ -> 75.2.60.5` and `CNAME www -> <site>.netlify.app`.
+The nameservers are deliberately **not** moved to Netlify, because that
+would move the MX records that deliver hello@forward-framework.com. See
+DEPLOY.md for the full procedure.
+
+## Blog
+
+Posts are Markdown files in `blog/posts/`. `tools/build_blog.py` turns them
+into `/blog`, each article, and `blog/rss.xml`, and appends them to
+`sitemap.xml` and `llms.txt`. `tools/build.py` and `tools/build_netlify.py`
+both run it, so adding a file and deploying is enough. See the docstring
+in `tools/build_blog.py` for the front matter.
 
 ## Before changing site content
 

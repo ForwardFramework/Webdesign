@@ -95,4 +95,4 @@ User-agent: *
 Allow: /
 Disallow: /thank-you.html
 
-Sitemap: https://www.forward-framework.com/sitemap.xml
+Sitemap: https://forward-framework.com/sitemap.xml

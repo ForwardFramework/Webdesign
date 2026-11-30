@@ -17,7 +17,7 @@
  * the visitor an error for something that has nothing to do with them.
  */
 
-const SITE = process.env.SITE_URL || 'https://www.forward-framework.com';
+const SITE = process.env.SITE_URL || 'https://forward-framework.com';
 const FROM = process.env.MAIL_FROM || 'Forward Framework <hello@forward-framework.com>';
 const REPLY_TO = 'hello@forward-framework.com';
 const PHONE = '(412) 463-2126';

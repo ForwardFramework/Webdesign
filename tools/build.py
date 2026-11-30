@@ -16,7 +16,9 @@ import re
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://www.forward-framework.com"
+# Apex, not www. www.forward-framework.com 301s here, so a www canonical
+# would point at a URL that redirects.
+SITE = "https://forward-framework.com"
 
 # Pricing is currently withheld from the public site. The figures still live in
 # each service's "prices" list below — they drive tools/build_pricing_pdf.py and
@@ -60,7 +62,7 @@ def shell_top(active_href=None):
 
 
 def page(path, title, description, body, schema=None, active=None,
-         canonical=None, og_type="website", noindex=False):
+         canonical=None, og_type="website", noindex=False, extra_head=""):
     """Write one complete HTML document."""
     canonical = canonical or f"{SITE}/{path}".replace("/index.html", "/")
     robots = ("noindex,follow" if noindex else
@@ -102,7 +104,7 @@ def page(path, title, description, body, schema=None, active=None,
 <meta name="twitter:description" content="{description}">
 <meta name="twitter:image" content="{SITE}/assets/img/og-image.png">
 <meta name="twitter:image:alt" content="Forward Framework — web design, AI consulting, automation and marketing, with a free Growth Plan and no contracts to start">
-
+{extra_head}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/favicon.svg">
 <link rel="manifest" href="/site.webmanifest">
@@ -184,7 +186,7 @@ def lead_form(form_id, heading, blurb, cta, trigger, source):
     return f"""
 <div class="form-panel" id="{form_id}">
   <form data-ff-form id="{form_id}-form" name="{form_id}" method="POST"
-        action="/thank-you.html" data-netlify="true"
+        action="/thank-you.html" data-netlify="true" data-ff-submit="netlify"
         data-netlify-honeypot="company_website_hp" novalidate>
     <input type="hidden" name="form-name" value="{form_id}">
     <input type="hidden" name="routed_to" value="hello@forward-framework.com">
@@ -1217,6 +1219,11 @@ def render_pricing():
 
 # --------------------------------------------------------------------------
 # Results
+#
+# CASES is an unpublished draft. The figures were illustrative, not measured
+# on a named engagement, so render_results() does not output them. Replace
+# the list with verified engagements (baseline, timeframe, method) and render
+# it again only then.
 # --------------------------------------------------------------------------
 CASES = [
     ("Home services · Multi-location", "From a brochure site to a booking machine",
@@ -1251,66 +1258,49 @@ def render_results():
     url = f"{SITE}/results.html"
     trail = [("Home", "/"), ("Results", None)]
 
-    cards = "".join(f"""
-      <article class="result-card reveal">
-        <span class="result-industry">{ind}</span>
-        <h3 class="h3">{title}</h3>
-        <div class="result-metrics">{''.join(f'<div><b>{v}</b><span>{l}</span></div>' for v, l in mets)}</div>
-        <p class="small">{story}</p>
-        <div class="card-foot">{ticks(work)}</div>
-      </article>""" for ind, title, mets, story, work in CASES)
-
+    # CASES is retained above as a draft and is deliberately not rendered.
     body = f"""
 {crumbs(trail)}
 <section class="hero" style="padding-block:clamp(2.5rem,5vw,4rem) clamp(2rem,4vw,3rem)">
   <div class="wrap">
     <div style="max-width:860px">
       <span class="eyebrow">Client results</span>
-      <h1 class="balance">The only slide that matters.</h1>
+      <h1 class="balance">What we will put on this page, and what we won't.</h1>
       <div class="answer">
-        <span class="eyebrow">How to read these</span>
-        <p>Every result below states the baseline, the timeframe and the specific work that produced it. A percentage without a baseline is decoration, so we publish the method alongside the metric — and we only claim outcomes from engagements where we controlled the site, the tracking and the demand.</p>
+        <span class="eyebrow">The standard</span>
+        <p>A client result is published here only when the client has agreed and the number can be shown from their own accounts, with the baseline, the timeframe and the work that produced it. Until a result meets that bar, it does not appear on this site.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PLACEHOLDER CASE STUDIES: replace with your verified client outcomes before launch.
-     Keep the structure — industry, baseline, metric, method — it is what makes proof credible. -->
-<section class="section section--alt section--line" aria-labelledby="cases-h">
-  <div class="wrap">
-    <h2 class="h2 balance mb-5" id="cases-h">Engagements, with the baseline stated.</h2>
-    <div class="grid grid-3">{cards}</div>
-  </div>
-</section>
-
-<section class="section">
+<section class="section section--alt section--line">
   <div class="wrap split">
     <div>
       <span class="eyebrow">Our standard</span>
       <h2 class="h2 balance">What we will and won't claim.</h2>
-      <p class="lede">Marketing results are easy to inflate and hard to verify, so we hold ourselves to four rules.</p>
+      <p class="lede">Marketing results are easy to inflate and hard to verify, so we hold ourselves to four rules. There is no case-study grid above them on purpose.</p>
     </div>
     <div class="grid grid-2">
       <div class="card"><h3 class="h4">Baselines, always</h3><p>Every percentage is stated against the number it started from and the window it was measured over.</p></div>
       <div class="card"><h3 class="h4">Attribution we can defend</h3><p>We only claim revenue we can trace through tracking we built and can show you inside your own accounts.</p></div>
       <div class="card"><h3 class="h4">The work, not just the win</h3><p>Each case names what we actually did, so you can judge whether it applies to your situation.</p></div>
-      <div class="card"><h3 class="h4">References on request</h3><p>Ask and we will connect you with a client in your industry before you sign anything.</p></div>
+      <div class="card"><h3 class="h4">Named with permission</h3><p>A result names the business only when that business has agreed to be named. Anonymous percentages are not a substitute.</p></div>
     </div>
   </div>
 </section>
 
-{cta_band("Want a number like these attached to your business?",
-          "The Growth Plan tells you which of these levers applies to you, in what order, and what it is worth.")}
+{cta_band("Want a plan built from your numbers?",
+          "The Growth Plan is written from your site, your accounts and your operations — not from someone else's case study.")}
 """
     schema = {"@context": "https://schema.org", "@graph": [
         crumb_schema(trail),
-        {"@type": "CollectionPage", "@id": f"{url}#webpage", "url": url,
-         "name": "Client Results | Forward Framework",
+        {"@type": "WebPage", "@id": f"{url}#webpage", "url": url,
+         "name": "How We Publish Client Results | Forward Framework",
          "isPartOf": {"@id": f"{SITE}/#website"}, "inLanguage": "en-US", "dateModified": TODAY},
     ]}
-    page(path, "Client Results &amp; Case Studies | Forward Framework",
-         "Case studies with baselines, timeframes and the actual work behind each number — web design, automation, AI search, ads and social across US companies.",
+    page(path, "How We Publish Client Results | Forward Framework",
+         "We publish a client result only when the baseline, the timeframe and the work behind it can be shown from the client's own accounts.",
          body, schema=schema, active="/results.html")
 
 
@@ -2195,7 +2185,7 @@ def render_discovery():
     <div id="discovery">
       <div class="form-panel">
         <form data-ff-form data-multistep data-prefill id="discovery-form" name="discovery" method="POST"
-              action="/thank-you.html" data-netlify="true"
+              action="/thank-you.html" data-netlify="true" data-ff-submit="netlify"
               data-netlify-honeypot="company_website_hp" novalidate>
           <input type="hidden" name="form-name" value="discovery">
           <input type="hidden" name="routed_to" value="hello@forward-framework.com">
@@ -2778,7 +2768,7 @@ def render_service_discovery(svc):
     <div id="questionnaire">
       <div class="form-panel">
         <form data-ff-form data-multistep data-prefill id="{form_id}-form" name="{form_id}" method="POST"
-              action="/thank-you.html" data-netlify="true"
+              action="/thank-you.html" data-netlify="true" data-ff-submit="netlify"
               data-netlify-honeypot="company_website_hp" novalidate>
           <input type="hidden" name="form-name" value="{form_id}">
           <input type="hidden" name="routed_to" value="hello@forward-framework.com">
@@ -2843,12 +2833,25 @@ def render_google_business():
         <div class="card-foot">{ticks(work)}</div>
       </article>""" for ind, title, mets, story, work in GBP_CASES)
 
-    pending = "" if GBP_CASES_VERIFIED else """
-    <p class="small muted center mt-6" style="max-width:62ch;margin-inline:auto">
-      Figures for these engagements are being verified with each client before we publish them.
-      We do not put a percentage on this page until we can show you where it came from inside
-      the client's own dashboard.
-    </p>"""
+    # Unpublished until every figure is evidenced. The stories name real
+    # businesses, and one of them states a response-rate comparison that has
+    # not been sourced, so the whole section stays off the page until the
+    # flag is flipped — a disclaimer under blank metrics is still a case study.
+    cases_section = ""
+    if GBP_CASES_VERIFIED:
+        cases_section = f"""
+<section class="section" id="results" aria-labelledby="gbp-cases-h">
+  <div class="wrap">
+    <div class="center mx-auto" style="max-width:760px">
+      <span class="eyebrow" style="justify-content:center">Client work</span>
+      <h2 class="h2 balance" id="gbp-cases-h">Three businesses, three different reasons they were invisible.</h2>
+      <p class="lede mx-auto">Same programme, same four pillars — but what was broken was different
+      every time, which is why the audit comes before the subscription.</p>
+    </div>
+    <div class="grid grid-3 mt-7">{cases}</div>
+  </div>
+</section>
+"""
 
     pillars = [
         ("Reviews, collected on a system",
@@ -3125,21 +3128,7 @@ def render_google_business():
   </div>
 </section>
 
-<!-- CASE STUDY FIGURES ARE PLACEHOLDERS. These are named, identifiable clients —
-     do not publish a number here that cannot be evidenced from their own
-     dashboard. Fill in GBP_CASES and set GBP_CASES_VERIFIED = True. -->
-<section class="section" id="results" aria-labelledby="gbp-cases-h">
-  <div class="wrap">
-    <div class="center mx-auto" style="max-width:760px">
-      <span class="eyebrow" style="justify-content:center">Client work</span>
-      <h2 class="h2 balance" id="gbp-cases-h">Three businesses, three different reasons they were invisible.</h2>
-      <p class="lede mx-auto">Same programme, same four pillars — but what was broken was different
-      every time, which is why the audit comes before the subscription.</p>
-    </div>
-    <div class="grid grid-3 mt-7">{cases}</div>{pending}
-  </div>
-</section>
-
+{cases_section}
 <section class="section section--bone" id="faq">
   <div class="wrap">
     <div class="center mx-auto" style="max-width:720px">
@@ -3356,7 +3345,7 @@ Forward Framework serves owner-led and mid-market companies across the United St
 
 - [Home]({SITE}/): overview, method and the free Growth Plan offer
 - [Services]({SITE}/services/): all seven services with their free deliverables
-- [Results]({SITE}/results.html): case studies with baselines and methods
+- [Results]({SITE}/results.html): the standard a client result has to meet before it is published
 - [About]({SITE}/about.html): operating principles and the five-phase method
 - [Google Business optimization]({SITE}/google-business-optimization.html): organic map-pack programme for US service businesses, from {GBP_PRICE}/month, no ad spend required
 - [Contact]({SITE}/contact.html): request a written Growth Plan in 48 hours
@@ -3441,6 +3430,9 @@ def main():
     render_privacy()
     render_terms()
     render_meta_files()
+    # After the sitemap and llms.txt exist, so the blog can append to both.
+    import build_blog
+    build_blog.build()
     print("Done.")
 
 

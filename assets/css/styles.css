@@ -757,11 +757,25 @@ input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ta
 
 /* ---------- 24. Prose (article/legal) ---------- */
 .prose{max-width:72ch}
-.prose h2{font-size:var(--t-2xl);margin-top:var(--s-7)}
-.prose h3{font-size:var(--t-xl);margin-top:var(--s-6)}
-.prose ul{display:grid;gap:.5rem}
+.prose p{margin:0 0 1.05rem}
+.prose h2{font-size:var(--t-2xl);margin-top:var(--s-7);color:var(--white)}
+.prose h3{font-size:var(--t-xl);margin-top:var(--s-6);color:var(--white)}
+.prose ul,.prose ol{display:grid;gap:.5rem;margin:0 0 1.05rem;padding-left:1.15rem}
 .prose li{line-height:1.6}
 .prose a{color:var(--taupe);text-decoration:underline;text-underline-offset:3px}
+.prose blockquote{margin:0 0 1.05rem;padding:.15rem 0 .15rem 1rem;border-left:2px solid var(--taupe);color:var(--bone)}
+.prose blockquote p{margin:0}
+.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;color:var(--white)}
+.article-meta{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;color:var(--muted);font-size:var(--t-sm);margin:1rem 0 0}
+.article-meta time{color:var(--muted)}
+.post-list{display:grid;gap:1rem}
+.post-card{
+  display:block;padding:1.4rem 1.5rem;border:1px solid var(--line);background:var(--ink-3);
+  color:inherit;text-decoration:none
+}
+.post-card:hover{border-color:var(--taupe)}
+.post-card h2{font-size:var(--t-xl);margin:.35rem 0 .55rem;color:var(--white)}
+.post-card p{margin:0;color:var(--text)}
 
 /* ---------- 25. Utility ---------- */
 .hide{display:none!important}
