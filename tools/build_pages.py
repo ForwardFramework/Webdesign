@@ -4,7 +4,7 @@ Stage the site into _site/ for GitHub Pages.
 
     python3 tools/build_pages.py <base_path> <base_url>
     python3 tools/build_pages.py /Webdesign https://forwardframework.github.io/Webdesign
-    python3 tools/build_pages.py "" https://www.forward-framework.com
+    python3 tools/build_pages.py "" https://forward-framework.com
 
 GitHub Pages serves a *project* site from a subpath (/<repo>/), but every link
 and asset reference in the source is root-absolute — correct for the real

@@ -65,6 +65,12 @@ def build_redirects(pages):
 
 
 def main():
+    # Posts are Markdown. Generate the HTML, RSS, sitemap entries and llms.txt
+    # section before staging, so a Netlify build publishes a new post without
+    # a separate local step.
+    import build_blog
+    build_blog.build()
+
     domain = (sys.argv[1].rstrip("/") if len(sys.argv) > 1 else source_domain())
     src_domain = source_domain()
 
@@ -109,6 +115,66 @@ def main():
     print(f"        _headers and _redirects ({len(pages)} forced 301s)")
     print(f"zipped  dist/forward-framework-netlify.zip — {os.path.getsize(zip_path)/1024:.0f} KB")
     print(f"  domain: {domain}")
+    verify_publish(OUT)
+
+
+def verify_publish(out_dir):
+    """Fail the build if a form is unwired, a canonical still says www, or /blog is missing."""
+    import re
+    problems = []
+    www = "www.forward-framework.com"
+    forms = 0
+    for base, _, files in os.walk(out_dir):
+        for name in files:
+            ext = os.path.splitext(name)[1].lower()
+            if ext not in {".html", ".xml", ".txt", ".js"}:
+                continue
+            path = os.path.join(base, name)
+            text = open(path, encoding="utf-8").read()
+            rel = os.path.relpath(path, out_dir)
+            if www in text:
+                problems.append(f"{rel} still cites {www}")
+            if '"aggregateRating"' in text or '"AggregateRating"' in text:
+                problems.append(f"{rel} contains aggregateRating schema")
+            if ext != ".html":
+                continue
+            for needle in ("Rated 5.0", "Q4 builds", "PLACEHOLDER"):
+                if needle in text:
+                    problems.append(f"{rel} still contains {needle!r}")
+            for form in re.findall(r"<form\b.*?</form>", text, flags=re.S | re.I):
+                if "data-ff-form" not in form:
+                    continue
+                forms += 1
+                missing = []
+                if 'data-netlify="true"' not in form and "data-netlify='true'" not in form:
+                    missing.append("data-netlify")
+                if 'data-ff-submit="netlify"' not in form:
+                    missing.append("data-ff-submit")
+                if not re.search(r"<form\b[^>]*\bname=", form, flags=re.S | re.I):
+                    missing.append("name")
+                if 'name="form-name"' not in form:
+                    missing.append("form-name")
+                if 'name="company_website_hp"' not in form:
+                    missing.append("honeypot")
+                if 'data-netlify-honeypot="company_website_hp"' not in form:
+                    missing.append("data-netlify-honeypot")
+                if missing:
+                    ident = re.search(r'\bname="([^"]+)"', form)
+                    problems.append(f"form {ident.group(1) if ident else rel} missing {', '.join(missing)}")
+    if forms != 18:
+        problems.append(f"expected 18 Netlify forms, found {forms}")
+    for required in ("blog/index.html", "blog/rss.xml",
+                     "blog/what-is-geo.html", "blog/speed-to-lead.html"):
+        if not os.path.isfile(os.path.join(out_dir, required)):
+            problems.append(f"missing {required}")
+    sitemap = open(os.path.join(out_dir, "sitemap.xml"), encoding="utf-8").read()
+    llms = open(os.path.join(out_dir, "llms.txt"), encoding="utf-8").read()
+    for label, text in (("sitemap.xml", sitemap), ("llms.txt", llms)):
+        if "/blog" not in text:
+            problems.append(f"{label} has no /blog URLs")
+    if problems:
+        raise SystemExit("Netlify publish check failed:\n  " + "\n  ".join(problems))
+    print(f"  checked: {forms} forms wired, apex canonicals, /blog present")
 
 
 if __name__ == "__main__":

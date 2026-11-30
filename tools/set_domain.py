@@ -3,7 +3,7 @@
 Point the whole site at a different domain, then rebuild everything.
 
     python3 tools/set_domain.py https://forward-framework.vercel.app
-    python3 tools/set_domain.py https://www.forward-framework.com
+    python3 tools/set_domain.py https://forward-framework.com
 
 Canonical URLs, Open Graph tags, the JSON-LD entity graph, sitemap.xml,
 robots.txt and llms.txt all carry an absolute domain. Serving the site on one
